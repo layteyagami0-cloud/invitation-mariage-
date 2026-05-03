@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover"/>
+<title>Invitation Mariage - Hadjer Roumaïssa & Oussama</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --sage:#6b8f6b;
+  --sage-dark:#4a6741;
+  --sage-mid:#7fa87f;
+  --sage-light:#a8c4a0;
+  --sage-pale:#d4e8cc;
+  --sage-bg:#e8f0e4;
+  --cream:#fdf9f2;
+  --cream-dark:#f0e8d0;
+  --wax:#b03020;
+  --wax-light:#d04030;
+  --wax-dark:#7a1a10;
+  --gold:#c9a84c;
+  --gold-light:#e0c070;
+  --ink:#2a1f10;
+  --ink-mid:#4a3820;
+}
+
+body{
+  background:var(--ink);
+  background-image:radial-gradient(ellipse at 30% 30%,#1a2818 0%,transparent 60%),
+    radial-gradient(ellipse at 70% 70%,#0f1a0e 0%,transparent 60%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+}
+
+.scene{
+  max-width:550px;
+  width:100%;
+}
+
+/* ENVELOPPE */
+.envelope-wrap{
+  position:relative;
+  width:100%;
+}
+
+.envelope{
+  position:relative;
+  width:100%;
+  padding-top:68%;
+  border-radius:4px;
+  overflow:hidden;
+}
+
+.env-body{
+  position:absolute;
+  inset:0;
+  background:var(--sage-bg);
+  overflow:hidden;
+  border-radius:4px;
+}
+.env-body svg.floral-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0.55;
+}
+
+.env-bottom{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:55%;
+  overflow:hidden;
+}
+.env-bottom::before{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:100%;
+  background:var(--sage-mid);
+  background-image:radial-gradient(ellipse at 50% 120%,rgba(255,255,255,0.08) 0%,transparent 60%);
+  clip-path:polygon(0 100%,50% 0%,100% 100%);
+}
+
+.env-left{
+  position:absolute;
+  top:0;left:0;bottom:0;width:52%;
+  background:var(--sage-dark);
+  background-image:radial-gradient(ellipse at 0% 50%,rgba(255,255,255,0.05) 0%,transparent 60%);
+  clip-path:polygon(0 0,100% 0,0 100%,0 0);
+  opacity:0.85;
+}
+.env-right{
+  position:absolute;
+  top:0;right:0;bottom:0;width:52%;
+  background:var(--sage-dark);
+  background-image:radial-gradient(ellipse at 100% 50%,rgba(255,255,255,0.05) 0%,transparent 60%);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 0);
+  opacity:0.85;
+}
+
+/* RABAT */
+.env-flap-wrap{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:55%;
+  transform-origin:top center;
+  transition:transform 1.2s cubic-bezier(0.4,0,0.2,1);
+  z-index:10;
+}
+.env-flap{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.env-flap::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:100%;
+  background:var(--sage-mid);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.env-flap svg.floral-flap{
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  opacity:0.45;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+/* Animation d'ouverture automatique */
+.envelope-wrap.open .env-flap-wrap{
+  transform:rotateX(-180deg);
+  -webkit-transform:rotateX(-180deg);
+}
+
+/* SCEAU */
+.wax-seal-wrap{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:20;
+  transition:opacity 0.5s ease, transform 0.5s ease;
+  width:auto;
+  height:auto;
+}
+.envelope-wrap.open .wax-seal-wrap{
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(0.7);
+}
+
+.invited-text{
+  position:absolute;
+  bottom:8%;left:0;right:0;
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.4rem,5vw,2rem);
+  color:var(--ink);
+  letter-spacing:0.02em;
+  text-shadow:0 1px 2px rgba(255,255,255,0.3);
+  transition:opacity 0.5s ease;
+  pointer-events:none;
+}
+.envelope-wrap.open .invited-text{
+  opacity:0;
+}
+
+/* Indicateur de chargement / ouverture automatique */
+.auto-timer{
+  text-align:center;
+  margin-top:16px;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:0.9rem;
+  color:rgba(255,255,255,0.7);
+  letter-spacing:0.08em;
+  animation:pulseSoft 1.5s ease-in-out infinite;
+}
+@keyframes pulseSoft{
+  0%,100%{opacity:0.6}
+  50%{opacity:1}
+}
+
+/* CARTE */
+.card-wrap{
+  margin-top:-10px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.8s ease 0.9s;
+}
+.envelope-wrap.open ~ .card-wrap{
+  opacity:1;
+  pointer-events:all;
+}
+
+.card-outer{
+  background:var(--cream);
+  border:2px solid var(--gold);
+  padding:3px;
+  box-shadow:0 0 0 1px rgba(201,168,76,0.3), 0 30px 80px rgba(0,0,0,0.5), 0 8px 30px rgba(107,143,107,0.2);
+}
+.card-inner{
+  background:var(--cream);
+  border:1px solid rgba(201,168,76,0.3);
+  padding:44px 35px 40px;
+  position:relative;
+  overflow:hidden;
+}
+
+.card-watermark{
+  position:absolute;
+  inset:0;width:100%;height:100%;
+  opacity:0.04;
+  pointer-events:none;
+}
+
+.corner{position:absolute;width:50px;height:50px;}
+.corner svg{width:100%;height:100%;}
+.corner--tl{top:8px;left:8px;}
+.corner--tr{top:8px;right:8px;transform:scaleX(-1);}
+.corner--bl{bottom:8px;left:8px;transform:scaleY(-1);}
+.corner--br{bottom:8px;right:8px;transform:scale(-1);}
+
+.botanical-top{text-align:center;margin-bottom:15px;}
+.botanical-top svg{width:220px;max-width:100%;height:auto;}
+.honor-text{
+  text-align:center;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:0.9rem;
+  color:#5a4a30;
+  letter-spacing:0.06em;
+  margin-bottom:10px;
+}
+.line-ornament{display:flex;align-items:center;gap:10px;margin:12px 0;}
+.line-ornament span{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.line-ornament em{color:var(--gold);font-size:0.8rem;font-style:normal;}
+
+.names{text-align:center;}
+.name-couple{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.2rem,4vw,1.7rem);
+  color:var(--ink);
+  letter-spacing:0.04em;line-height:1.2;
+}
+.name-ampersand{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;
+  font-size:2rem;color:var(--gold);
+  line-height:1;margin:2px 0;
+}
+
+.main-message{
+  text-align:center;
+  font-family:'Amiri',serif;
+  font-size:0.9rem;
+  color:#4a3a28;
+  line-height:1.9;
+  margin:16px 0 18px;
+}
+.main-message .bismillah{
+  font-size:1.1rem;
+  font-weight:600;
+  margin-bottom:10px;
+  display:block;
+}
+.main-message .verset{
+  display:block;
+  line-height:1.8;
+}
+
+/* COMPTE À REBOURS */
+.countdown-block{
+  background:rgba(201,168,76,0.08);
+  border-radius:32px;
+  padding:14px 8px;
+  margin:18px 0 14px;
+  text-align:center;
+  border:1px solid rgba(201,168,76,0.25);
+}
+.countdown-title{
+  font-family:'EB Garamond',serif;
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--sage-dark);
+  margin-bottom:10px;
+  font-weight:600;
+}
+.countdown-timer{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.cd-item{
+  background:var(--cream-dark);
+  min-width:60px;
+  padding:8px 4px;
+  border-radius:20px;
+  background:linear-gradient(145deg, #fef8ea, #f5ebd4);
+  box-shadow:0 3px 8px rgba(0,0,0,0.05);
+}
+.cd-number{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.7rem;
+  font-weight:700;
+  color:var(--wax-dark);
+  line-height:1;
+  letter-spacing:0.02em;
+}
+.cd-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.7rem;
+  text-transform:uppercase;
+  color:#5a4a2e;
+  letter-spacing:0.08em;
+  margin-top:4px;
+}
+.cd-message{
+  font-family:'EB Garamond',serif;
+  font-size:0.7rem;
+  margin-top:10px;
+  color:var(--sage-dark);
+  font-style:italic;
+}
+
+.details{text-align:center;}
+.detail-date{
+  font-family:'Cinzel Decorative',serif;
+  font-size:0.85rem;color:var(--sage-dark);
+  letter-spacing:0.08em;
+}
+.detail-time{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:#5a4a30;
+  letter-spacing:0.05em;margin:5px 0 12px;
+}
+.detail-lieu-label{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:0.8rem;color:var(--gold);
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+.detail-lieu{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;color:var(--ink);
+  font-weight:600;line-height:1.5;
+  margin-bottom:10px;
+}
+
+.map-container{
+  margin:15px 0 10px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+  border:1px solid rgba(201,168,76,0.4);
+  background:#e5e3df;
+}
+.map-container iframe{
+  width:100%;
+  height:220px;
+  border:0;
+  display:block;
+}
+.map-link{
+  text-align:center;
+  margin-top:6px;
+}
+.map-link a{
+  font-family:'EB Garamond',serif;
+  font-size:0.75rem;
+  color:var(--gold);
+  text-decoration:none;
+  letter-spacing:0.05em;
+  border-bottom:1px dashed var(--gold);
+}
+.map-link a:active{
+  color:var(--sage-dark);
+}
+
+.mention{
+  text-align:center;
+  font-family:'EB Garamond',serif;
+  font-size:0.85rem;color:#5a4a30;
+  line-height:1.8;margin-top:15px;
+}
+.mention .parents{
+  font-weight:600;
+  font-size:0.9rem;
+  letter-spacing:0.05em;
+}
+.mention .daughter{
+  font-style:italic;
+  margin:5px 0;
+  font-weight:500;
+}
+.mention .message{
+  margin-top:8px;
+  font-size:0.82rem;
+  line-height:1.6;
+}
+
+.invitation-footer{
+  text-align:center;
+  margin-top:20px;
+  padding-top:12px;
+  border-top:1px solid rgba(201,168,76,0.3);
+  font-family:'Great Vibes',cursive;
+  font-size:1rem;
+  color:var(--sage-dark);
+}
+
+.botanical-bottom{text-align:center;margin-top:15px;}
+.botanical-bottom svg{width:150px;max-width:100%;height:auto;transform:scaleY(-1);}
+
+@media(max-width:480px){
+  .card-inner{padding:34px 20px 30px;}
+  .name-couple{font-size:1.2rem;}
+  .main-message{font-size:0.85rem;}
+  .map-container iframe{height:180px;}
+  .cd-item{min-width:50px;}
+  .cd-number{font-size:1.4rem;}
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.card-wrap .card-outer{
+  animation:fadeInUp 0.8s ease forwards;
+}
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <!-- ENVELOPPE - s'ouvre automatiquement après 3 secondes -->
+  <div class="envelope-wrap" id="env">
+    <div class="envelope">
+      <div class="env-body">
+        <svg class="floral-bg" viewBox="0 0 520 354">
+          <g fill="none" stroke="#4a6741" stroke-width="1">
+            <circle cx="60" cy="60" r="22"/><circle cx="60" cy="60" r="14"/>
+            <ellipse cx="60" cy="35" rx="4" ry="10"/><ellipse cx="60" cy="85" rx="4" ry="10"/>
+            <ellipse cx="35" cy="60" rx="10" ry="4"/><ellipse cx="85" cy="60" rx="10" ry="4"/>
+            <ellipse cx="43" cy="43" rx="4" ry="10" transform="rotate(-45 43 43)"/>
+            <ellipse cx="77" cy="43" rx="4" ry="10" transform="rotate(45 77 43)"/>
+            <ellipse cx="43" cy="77" rx="4" ry="10" transform="rotate(45 43 77)"/>
+            <ellipse cx="77" cy="77" rx="4" ry="10" transform="rotate(-45 77 77)"/>
+            <circle cx="460" cy="60" r="20"/><circle cx="460" cy="60" r="12"/>
+            <ellipse cx="460" cy="37" rx="4" ry="9"/><ellipse cx="460" cy="83" rx="4" ry="9"/>
+            <ellipse cx="437" cy="60" rx="9" ry="4"/><ellipse cx="483" cy="60" rx="9" ry="4"/>
+            <ellipse cx="444" cy="44" rx="4" ry="9" transform="rotate(-45 444 44)"/>
+            <ellipse cx="476" cy="44" rx="4" ry="9" transform="rotate(45 476 44)"/>
+            <ellipse cx="444" cy="76" rx="4" ry="9" transform="rotate(45 444 76)"/>
+            <ellipse cx="476" cy="76" rx="4" ry="9" transform="rotate(-45 476 76)"/>
+            <circle cx="100" cy="290" r="18"/><circle cx="100" cy="290" r="11"/>
+            <ellipse cx="100" cy="270" rx="3" ry="8"/><ellipse cx="100" cy="310" rx="3" ry="8"/>
+            <ellipse cx="80" cy="290" rx="8" ry="3"/><ellipse cx="120" cy="290" rx="8" ry="3"/>
+            <circle cx="420" cy="290" r="18"/><circle cx="420" cy="290" r="11"/>
+            <ellipse cx="420" cy="270" rx="3" ry="8"/><ellipse cx="420" cy="310" rx="3" ry="8"/>
+            <ellipse cx="400" cy="290" rx="8" ry="3"/><ellipse cx="440" cy="290" rx="8" ry="3"/>
+            <path d="M130 80 Q180 60 220 90 Q260 120 310 80 Q360 40 400 70"/>
+            <path d="M50 180 Q100 160 150 180 Q200 200 250 175 Q300 150 350 180 Q400 210 460 185"/>
+            <ellipse cx="175" cy="68" rx="6" ry="12" transform="rotate(-20 175 68)"/>
+            <ellipse cx="320" cy="77" rx="6" ry="12" transform="rotate(15 320 77)"/>
+            <ellipse cx="145" cy="178" rx="5" ry="10" transform="rotate(-30 145 178)"/>
+            <ellipse cx="355" cy="178" rx="5" ry="10" transform="rotate(25 355 178)"/>
+            <ellipse cx="250" cy="55" rx="5" ry="9"/><line x1="250" y1="64" x2="250" y2="72"/>
+            <ellipse cx="350" cy="300" rx="5" ry="9"/><line x1="350" y1="309" x2="350" y2="316"/>
+            <ellipse cx="170" cy="320" rx="5" ry="9"/><line x1="170" y1="329" x2="170" y2="336"/>
+          </g>
+        </svg>
+      </div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap-wrap">
+        <div class="env-flap">
+          <svg class="floral-flap" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="#2a4028" stroke-width="1">
+              <circle cx="260" cy="50" r="20"/><circle cx="260" cy="50" r="12"/>
+              <ellipse cx="260" cy="27" rx="4" ry="9"/><ellipse cx="260" cy="73" rx="4" ry="9"/>
+              <ellipse cx="237" cy="50" rx="9" ry="4"/><ellipse cx="283" cy="50" rx="9" ry="4"/>
+              <ellipse cx="244" cy="34" rx="4" ry="9" transform="rotate(-45 244 34)"/>
+              <ellipse cx="276" cy="34" rx="4" ry="9" transform="rotate(45 276 34)"/>
+              <path d="M80 20 Q180 10 260 50 Q340 90 440 20"/>
+              <ellipse cx="180" cy="18" rx="5" ry="10" transform="rotate(-15 180 18)"/>
+              <ellipse cx="340" cy="22" rx="5" ry="10" transform="rotate(20 340 22)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wax-seal-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <defs>
+            <radialGradient id="waxGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#e04535"/>
+              <stop offset="50%" stop-color="#b03020"/>
+              <stop offset="100%" stop-color="#7a1a10"/>
+            </radialGradient>
+            <radialGradient id="waxShine" cx="35%" cy="30%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,180,160,0.35)"/>
+              <stop offset="100%" stop-color="rgba(255,180,160,0)"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="55" cy="55" rx="52" ry="50" fill="url(#waxGrad)"/>
+          <ellipse cx="55" cy="52" rx="48" ry="44" fill="url(#waxShine)" opacity="0.6"/>
+          <circle cx="55" cy="55" r="38" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+          <circle cx="55" cy="55" r="34" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+          <text x="55" y="47" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="15" fill="rgba(255,255,255,0.85)" font-weight="700">H</text>
+          <text x="55" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(255,220,180,0.7)" font-style="italic">&amp;</text>
+          <text x="55" y="77" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="15" fill="rgba(255,255,255,0.85)" font-weight="700">O</text>
+        </svg>
+      </div>
+      <div class="invited-text">Vous êtes invités</div>
+    </div>
+    <div class="auto-timer" id="timerMsg">⏳ Ouverture dans 3 secondes...</div>
+  </div>
+
+  <!-- CARTE (apparaît après ouverture automatique) -->
+  <div class="card-wrap">
+    <div class="card-outer">
+      <div class="card-inner">
+        <svg class="card-watermark" viewBox="0 0 500 700"><g fill="#4a6741"><circle cx="250" cy="350" r="80"/><circle cx="80" cy="150" r="60"/><circle cx="420" cy="150" r="60"/><circle cx="80" cy="580" r="55"/><circle cx="420" cy="580" r="55"/><ellipse cx="250" cy="100" rx="30" ry="70"/><ellipse cx="250" cy="600" rx="30" ry="70"/></g></svg>
+
+        <div class="corner corner--tl"><svg viewBox="0 0 60 60"><path d="M4 56 Q4 4 56 4" stroke="#c9a84c" stroke-width="1" fill="none"/><circle cx="4" cy="56" r="2" fill="#c9a84c"/><circle cx="56" cy="4" r="2" fill="#c9a84c"/><ellipse cx="19" cy="19" rx="5" ry="9" fill="none" stroke="#c9a84c" stroke-width="0.8" transform="rotate(-45 19 19)"/></svg></div>
+        <div class="corner corner--tr"><svg viewBox="0 0 60 60"><path d="M4 56 Q4 4 56 4" stroke="#c9a84c" stroke-width="1" fill="none"/><circle cx="4" cy="56" r="2" fill="#c9a84c"/><circle cx="56" cy="4" r="2" fill="#c9a84c"/><ellipse cx="19" cy="19" rx="5" ry="9" fill="none" stroke="#c9a84c" stroke-width="0.8" transform="rotate(-45 19 19)"/></svg></div>
+        <div class="corner corner--bl"><svg viewBox="0 0 60 60"><path d="M4 56 Q4 4 56 4" stroke="#c9a84c" stroke-width="1" fill="none"/><circle cx="4" cy="56" r="2" fill="#c9a84c"/><circle cx="56" cy="4" r="2" fill="#c9a84c"/><ellipse cx="19" cy="19" rx="5" ry="9" fill="none" stroke="#c9a84c" stroke-width="0.8" transform="rotate(-45 19 19)"/></svg></div>
+        <div class="corner corner--br"><svg viewBox="0 0 60 60"><path d="M4 56 Q4 4 56 4" stroke="#c9a84c" stroke-width="1" fill="none"/><circle cx="4" cy="56" r="2" fill="#c9a84c"/><circle cx="56" cy="4" r="2" fill="#c9a84c"/><ellipse cx="19" cy="19" rx="5" ry="9" fill="none" stroke="#c9a84c" stroke-width="0.8" transform="rotate(-45 19 19)"/></svg></div>
+
+        <div class="botanical-top">
+          <svg viewBox="0 0 260 80"><circle cx="130" cy="40" r="11" fill="#d4b98a" opacity="0.3"/><circle cx="130" cy="40" r="7" fill="#c9a84c" opacity="0.5"/><circle cx="130" cy="40" r="4" fill="#b89a5e" opacity="0.8"/><ellipse cx="130" cy="27" rx="4" ry="8" fill="#d4b98a" opacity="0.5"/><ellipse cx="130" cy="53" rx="4" ry="8" fill="#d4b98a" opacity="0.5"/><ellipse cx="117" cy="40" rx="8" ry="4" fill="#d4b98a" opacity="0.5"/><ellipse cx="143" cy="40" rx="8" ry="4" fill="#d4b98a" opacity="0.5"/><path d="M117 40 Q90 34 60 24" stroke="#6b8f6b" stroke-width="0.9" fill="none"/><path d="M143 40 Q170 34 200 24" stroke="#6b8f6b" stroke-width="0.9" fill="none"/><ellipse cx="78" cy="28" rx="5" ry="9" fill="#6b8f6b" opacity="0.5" transform="rotate(-40 78 28)"/><ellipse cx="55" cy="22" rx="4" ry="8" fill="#4a6741" opacity="0.5" transform="rotate(-25 55 22)"/><ellipse cx="182" cy="28" rx="5" ry="9" fill="#6b8f6b" opacity="0.5" transform="rotate(40 182 28)"/><ellipse cx="205" cy="22" rx="4" ry="8" fill="#4a6741" opacity="0.5" transform="rotate(25 205 22)"/><ellipse cx="45" cy="40" rx="4" ry="7" fill="#c9a84c" opacity="0.5" transform="rotate(-50 45 40)"/><ellipse cx="215" cy="40" rx="4" ry="7" fill="#c9a84c" opacity="0.5" transform="rotate(50 215 40)"/><path d="M8 55 Q130 64 252 55" stroke="#c9a84c" stroke-width="0.6" fill="none" opacity="0.5"/></svg>
+        </div>
+
+        <p class="honor-text">Invitation Au Mariage De  </p>
+        <div class="line-ornament"><span></span><em>✦</em><span></span></div>
+
+        <div class="names">
+          <div class="name-couple">HADJER ROUMAISSA<span class="name-ampersand">&amp;</span>OUSSAMA</div>
+        </div>
+
+        <div class="line-ornament" style="margin:16px 0 14px;"><span></span><em>✦</em><span></span></div>
+
+        <div class="main-message">
+          <span class="bismillah">بسم الله الرحمان الرحيم</span>
+          <span class="verset">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</span>
+        </div>
+
+        <!-- COMPTE À REBOURS EN TEMPS RÉEL -->
+        <div class="countdown-block" id="countdownWidget">
+          <div class="countdown-title">⏱️ COMPTE À REBOURS JUSQU'AU MARIAGE</div>
+          <div class="countdown-timer">
+            <div class="cd-item"><div class="cd-number" id="cdDays">00</div><div class="cd-label">Jours</div></div>
+            <div class="cd-item"><div class="cd-number" id="cdHours">00</div><div class="cd-label">Heures</div></div>
+            <div class="cd-item"><div class="cd-number" id="cdMinutes">00</div><div class="cd-label">Minutes</div></div>
+            <div class="cd-item"><div class="cd-number" id="cdSeconds">00</div><div class="cd-label">Secondes</div></div>
+          </div>
+          <div class="cd-message">✧ 20 Mai 2026 à 14h00 ✧</div>
+        </div>
+
+        <div class="details">
+          <div class="line-ornament" style="margin-bottom:12px;"><span></span><em>✦</em><span></span></div>
+          <p class="detail-date">Mercredi 20 Mai 2026</p>
+          <p class="detail-time">à partir de 14h00</p>
+          <p class="detail-lieu-label">Lieu de la cérémonie</p>
+          <p class="detail-lieu">Salle des Fêtes L'Étoile d'Or<br>Chez Derali, Boudouaou • Boumerdès</p>
+          
+          <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=Salle+des+F%C3%AAtes+L%27%C3%A9toile+d%27Or+Derali+Boudouaou&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="map-link">
+            <a href="https://maps.app.goo.gl/CNu5QdR7es56okG66" target="_blank" rel="noopener noreferrer">📍 Ouvrir dans Google Maps</a>
+          </div>
+        </div>
+
+        <div class="line-ornament" style="margin:15px 0 10px;"><span></span><em>✦</em><span></span></div>
+        
+        <div class="mention">
+          <span class="parents">Madame et Monsieur BENABAS</span><br>
+          Vous invitent à célébrer le Mariage de<br>
+          leur chère Fille<br>
+          <span class="daughter">HADJER ROUMAISSA</span><br>
+          <span class="message">Un moment unique, empreint d'amour,<br>de sérénité et de bénédictions.<br><br>Votre présence sera pour nous un grand<br>honneur et contribuera à rendre cette<br>journée inoubliable.</span>
+        </div>
+
+        <div class="invitation-footer">
+          ✿ Votre présence ajoutera une touche de bonheur à cette journée remplie d'amour Au plaisir de vous accueillir ✿ <br>
+        </div>
+
+        <div class="botanical-bottom">
+          <svg viewBox="0 0 260 80"><circle cx="130" cy="40" r="9" fill="#d4b98a" opacity="0.25"/><circle cx="130" cy="40" r="5" fill="#c9a84c" opacity="0.4"/><path d="M117 40 Q90 34 60 24" stroke="#6b8f6b" stroke-width="0.8" fill="none"/><path d="M143 40 Q170 34 200 24" stroke="#6b8f6b" stroke-width="0.8" fill="none"/><ellipse cx="78" cy="28" rx="5" ry="9" fill="#6b8f6b" opacity="0.35" transform="rotate(-40 78 28)"/><ellipse cx="182" cy="28" rx="5" ry="9" fill="#6b8f6b" opacity="0.35" transform="rotate(40 182 28)"/><path d="M8 28 Q130 18 252 28" stroke="#c9a84c" stroke-width="0.5" fill="none" opacity="0.4"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// COMPTE À REBOURS EN TEMPS RÉEL
+(function() {
+  const targetDate = new Date(2026, 4, 20, 14, 0, 0); // 20 Mai 2026 - 14h00
+  
+  function updateCountdown() {
+    const now = new Date();
+    let diff = targetDate - now;
+    
+    if (diff <= 0) {
+      document.getElementById('cdDays').innerText = '00';
+      document.getElementById('cdHours').innerText = '00';
+      document.getElementById('cdMinutes').innerText = '00';
+      document.getElementById('cdSeconds').innerText = '00';
+      const msgDiv = document.querySelector('#countdownWidget .cd-message');
+      if(msgDiv) msgDiv.innerHTML = '✨ C’est aujourd’hui ! ✨';
+      return;
+    }
+    
+    const secondsTotal = Math.floor(diff / 1000);
+    const days = Math.floor(secondsTotal / 86400);
+    const hours = Math.floor((secondsTotal % 86400) / 3600);
+    const minutes = Math.floor((secondsTotal % 3600) / 60);
+    const seconds = secondsTotal % 60;
+    
+    document.getElementById('cdDays').innerText = days < 10 ? '0' + days : days;
+    document.getElementById('cdHours').innerText = hours < 10 ? '0' + hours : hours;
+    document.getElementById('cdMinutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+    document.getElementById('cdSeconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+
+// OUVERTURE AUTOMATIQUE APRÈS 3 SECONDES (sans clic, compatible iPhone)
+(function() {
+  var envWrap = document.getElementById('env');
+  var timerMsg = document.getElementById('timerMsg');
+  var isOpen = false;
+  
+  function openEnvelope() {
+    if (isOpen) return;
+    envWrap.classList.add('open');
+    isOpen = true;
+    if (timerMsg) {
+      timerMsg.style.opacity = '0';
+      timerMsg.style.transition = 'opacity 0.5s ease';
+    }
+  }
+  
+  // Compte à rebours visuel du timer
+  var countdown = 3;
+  if (timerMsg) {
+    var interval = setInterval(function() {
+      if (isOpen) {
+        clearInterval(interval);
+        return;
+      }
+      countdown--;
+      if (countdown > 0) {
+        timerMsg.innerHTML = '⏳ Ouverture dans ' + countdown + ' seconde' + (countdown > 1 ? 's' : '') + '...';
+      } else {
+        clearInterval(interval);
+        timerMsg.innerHTML = '✨ Ouverture... ✨';
+        openEnvelope();
+      }
+    }, 1000);
+  } else {
+    // Fallback : ouverture directe après 3 secondes
+    setTimeout(openEnvelope, 3000);
+  }
+  
+  // Sécurité supplémentaire : ouverture garantie après 3.5 secondes même en cas de bug
+  setTimeout(openEnvelope, 3500);
+})();
+</script>
+</body>
+</html>
